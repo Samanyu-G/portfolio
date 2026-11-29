@@ -23,6 +23,17 @@ Netlify and GitHub Pages also work, because `base: './'` keeps every path relati
 - `public/media/` contains the cleaned-up editor clips, their posters and the Blender render.
 - `public/Samanyu_Gupta_Resume.pdf` is the file behind every resume button. Replace it to update the resume everywhere.
 
+## Motion
+- `src/lib/motion.js`: Lenis smooth scroll + GSAP ScrollTrigger, set up inside `gsap.matchMedia()` (desktop / mobile /
+  reduced motion) and fully reverted on unmount. Scroll-scrubbed reveals, word-by-word statements (`data-words`), depth
+  parallax (`data-speed`), masked image reveals, section "sheets", the horizontal "Beyond the code" track, stage tilt on hover
+  and the SVG liquid hover (`data-liquid`).
+- `src/components/Wanderer.jsx`: the pixel character who travels down the page. Add `data-perch="stand|sit|watch|lantern"`
+  (plus `data-px`/`data-px2` for where he stands/walks along the element's top edge) to give him somewhere new to go.
+  `data-env="light|dark"` on a section decides whether his lantern is lit.
+- `src/components/ReelGL.jsx`: React Three Fiber shader screen for the editor reel (liquid transitions, cursor ripple).
+  Lazy-loaded, desktop only, renders only while visible; phones get the plain video.
+
 ## Cleaning up a phone recording of the Unity editor
 `tools/rectify.py` tracks the static editor UI around the Game view (ORB features + homography), smooths the motion,
 and warps the Game view into a flat rectangle, then denoises and sharpens it with ffmpeg.

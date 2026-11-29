@@ -39,6 +39,13 @@ const RAISE = [
   '..RRRRRRR...', '..rRRRRRr...', '..rrRRRrr...', '...F...F....', '...F...F....',
 ]
 
+// drifting down with the hat held overhead like a parachute
+const FLOAT = [
+  '.hHHHHHHHHh.', 'hhHHHHHHHHhh', '.S........S.', '.S..SSSS..S.', '.S..SSSE..S.', '..R.SSSS.R..',
+  '...RRRRRR...', '..RRRRRRRR..', '..RBBBBBRR..', '..RRRRRRRR..', '...RRRRRR...', '...rRRRRr...',
+  '...rr..rr...', '...F....F...', '..FF....FF..', '............',
+]
+
 function paint(rows) {
   const c = document.createElement('canvas'); c.width = 12; c.height = 16
   const x = c.getContext('2d')
@@ -54,6 +61,7 @@ export function wandererFrames() {
     walk: [paint([...TOP, ...LEGS.a]), paint([...TOP, ...LEGS.b]), paint([...TOP, ...LEGS.c]), paint([...TOP, ...LEGS.b])],
     sit: paint(SIT),
     raise: paint(RAISE),
+    float: paint(FLOAT),
   }
   return cache
 }

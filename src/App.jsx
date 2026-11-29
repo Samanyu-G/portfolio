@@ -3,6 +3,8 @@ import Hero from './components/Hero.jsx'
 import { About, Work, ProjectModal, Reel, Skills, Beyond, Contact } from './components/Sections.jsx'
 import { projects, links } from './data.js'
 import { setSound, sfx } from './components/sound.js'
+import Wanderer from './components/Wanderer.jsx'
+import { initMotion } from './lib/motion.js'
 
 const NAV = [['work', 'Work'], ['reel', 'Games'], ['skills', 'Skills'], ['about', 'About'], ['contact', 'Contact']]
 const ids = new Set(projects.map((p) => p.id))
@@ -12,6 +14,7 @@ export default function App() {
   const [sound, setS] = useState(false)
   const [menu, setMenu] = useState(false)
   const [solid, setSolid] = useState(false)
+  useEffect(() => initMotion(), [])
   useEffect(() => {
     const on = () => setSolid(window.scrollY > window.innerHeight * 0.6)
     on(); window.addEventListener('scroll', on, { passive: true })
@@ -71,6 +74,13 @@ export default function App() {
         <span>© 2026 Samanyu Gupta</span>
         <span>Designed and built by hand. The world is drawn in code, and the wanderer is pixel art.</span>
       </footer>
+      <Wanderer />
+      <svg className="defs" aria-hidden="true" focusable="false">
+        <filter id="liquid" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.029" numOctaves="2" seed="3" />
+          <feDisplacementMap in="SourceGraphic" scale="0" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </svg>
       {open && <ProjectModal id={open} onClose={close} />}
     </>
   )

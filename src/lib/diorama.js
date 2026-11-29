@@ -15,7 +15,7 @@ const PRESETS = {
   },
 }
 
-export function createDiorama(canvas, { preset = 'dusk', onCollect, onWanderer, wisps = preset === 'dusk' } = {}) {
+export function createDiorama(canvas, { preset = 'dusk', onCollect, onWanderer, wisps = preset === 'dusk', externalSitter = false } = {}) {
   const P = PRESETS[preset]
   const ctx = canvas.getContext('2d')
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -200,7 +200,7 @@ export function createDiorama(canvas, { preset = 'dusk', onCollect, onWanderer, 
       for (let i = 0; i < ledge.ys.length; i++) {
         const x = i * ledge.step - ov
         const lift = sm(W * 0.44, W * 0.62, x) * (1 - sm(W * 0.97, W * 1.08, x))
-        ledge.ys[i] -= lift * H * (W < 700 ? 0.36 : 0.2) + lift * H * 0.012 * (N.fbm1(x * 0.02, 3) - 0.5)
+        ledge.ys[i] -= lift * H * (W < 700 && preset === 'dusk' ? 0.36 : 0.2) + lift * H * 0.012 * (N.fbm1(x * 0.02, 3) - 0.5)
       }
     }
     drawLayer(f, c4, ledge, OW, c4.depth, ms)
@@ -403,8 +403,8 @@ export function createDiorama(canvas, { preset = 'dusk', onCollect, onWanderer, 
       for (const m of smoke) { ctx.fillStyle = `rgba(150,160,175,${m.life * 0.12})`; ctx.fillRect(m.x, m.y, px * (3 - m.life * 1.5), px * (3 - m.life * 1.5)) }
       drawSprite(ctx, fireFrames()[Math.floor(time * 8) % 3], fx + ov, fy, px)
       const hy = ledge.at(hero.x + ov + fw / 2) - fh + px
-      drawSprite(ctx, F.sit, hero.x + ov, hy, px)
-      hero.sx = hero.x + ov; hero.sy = hy; hero.w = fw; hero.h = fh
+      if (!externalSitter) drawSprite(ctx, F.sit, hero.x + ov, hy, px)
+      hero.sx = hero.x + ov; hero.sy = hy; hero.w = fw; hero.h = fh; hero.feet = ledge.at(hero.x + ov + fw / 2) + px
       return
     }
     // walk the ridge, pausing now and then to look at the view
@@ -486,6 +486,12 @@ export function createDiorama(canvas, { preset = 'dusk', onCollect, onWanderer, 
   return {
     setProgress(p) { progress = clamp(p) },
     reset() { spawnOrbs(); sparks = [] },
+    // where a visitor-facing sprite should sit (canvas CSS px): left edge x and feet y, after camera transform
+    sitPoint() {
+      if (hero.sx == null) return null
+      const t = planeTransform(null, 2)
+      return { x: (hero.sx - t.cx + t.ox) * t.sc + t.cx, y: (hero.feet - t.cy + t.oy) * t.sc + t.cy, w: hero.w * t.sc }
+    },
     destroy() { stop(); io.disconnect(); ro.disconnect(); canvas.removeEventListener('pointermove', move); canvas.removeEventListener('pointerdown', down) },
   }
 }

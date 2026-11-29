@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createDiorama } from '../lib/diorama.js'
 import { sfx } from './sound.js'
 import { links } from '../data.js'
+import { registry } from '../lib/motion.js'
 
 export const ORB_TOTAL = 7
 
@@ -19,27 +20,14 @@ export default function Hero() {
       onCollect: (n) => { setCount(n); sfx.collect(n); if (n === ORB_TOTAL) setTimeout(() => sfx.win(), 200) },
       onWanderer: () => { sfx.open(); setNote('The wanderer raises his lantern. Keep going.'); clearTimeout(window.__wn); window.__wn = setTimeout(() => setNote(''), 2600) },
     })
-    // scroll drives the camera push-in and the cut to black
-    let raf = 0
-    const onScroll = () => {
-      cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(() => {
-        const el = wrap.current; if (!el) return
-        const r = el.getBoundingClientRect(), span = r.height - window.innerHeight
-        const p = Math.min(1, Math.max(0, -r.top / Math.max(1, span)))
-        el.style.setProperty('--p', p.toFixed(4))
-        scene.current?.setProgress(p)
-      })
-    }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(raf); scene.current?.destroy() }
+    // the camera, letterbox and fade are driven by ScrollTrigger (see lib/motion.js)
+    registry.hero = scene.current
+    return () => { registry.hero = null; scene.current?.destroy() }
   }, [])
 
   const done = count === ORB_TOTAL
   return (
-    <section className="hero" id="top" ref={wrap} aria-label="Introduction">
+    <section className="hero" id="top" ref={wrap} aria-label="Introduction" data-env="dark">
       <div className="hero-stage">
         <canvas ref={cv} className="diorama" aria-hidden="true" />
         <div className="hero-shade" aria-hidden="true" />
@@ -47,7 +35,7 @@ export default function Hero() {
 
         <div className="hero-copy">
           <p className="eyebrow mono rise" style={{ '--d': '1.1s' }}>Developer &amp; game designer · Bengaluru</p>
-          <h1 className="rise" style={{ '--d': '1.3s' }}>Samanyu Gupta</h1>
+          <h1>Samanyu Gupta</h1>
           <p className="hero-line rise" style={{ '--d': '1.55s' }}>
             I build games, AI tools and software products, and I take each one from first prototype to finished release.
           </p>
