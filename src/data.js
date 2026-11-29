@@ -10,6 +10,7 @@ export const links = {
 export const projects = [
   {
     id: 'nativity',
+    kicker: 'Web platform', theme: 'night', layout: 'center', short: 'Built and deployed end to end', highlight: '9 SQL migrations, row-level security on every table',
     world: 'Product',
     title: 'Nativity',
     tagline: 'A reels-style feed where you swipe through game trailers and tap to play.',
@@ -31,6 +32,7 @@ export const projects = [
   },
   {
     id: 'ciderlabs',
+    kicker: 'Game jam · Unity', theme: 'amber', layout: 'right', short: 'Solo, in 72 hours', highlight: 'Mini Jam 198: Speed · 228 entries', note: 'Illustration of the core loop. Play the real game on itch.io.',
     world: 'Game',
     title: 'Ciderlabs Brewery',
     tagline: 'Harvest, brew, sell. Two minutes on the clock. Beat your own score.',
@@ -48,6 +50,7 @@ export const projects = [
   },
   {
     id: 'detective-bingo',
+    kicker: 'Game prototype · Unity', theme: 'noir', layout: 'left', short: 'Solo prototype', highlight: 'Casual bingo crossed with investigation systems',
     world: 'Game',
     title: 'Detective Bingo',
     tagline: 'A noir bingo prototype where every number is a clue.',
@@ -65,6 +68,7 @@ export const projects = [
   },
   {
     id: 'dryrunai',
+    kicker: 'Generative AI · Capstone', theme: 'paper', layout: 'center', short: 'Backend and testing, team of 4', highlight: '78-test Pytest suite',
     world: 'AI',
     title: 'DryRunAI',
     tagline: 'Test a product with simulated customers before you build it.',
@@ -82,6 +86,7 @@ export const projects = [
   },
   {
     id: 'chatbuddy',
+    kicker: 'AI · Desktop', theme: 'duo', short: 'Persona models and desktop app', highlight: 'Four fine-tuned GPT-2 personas',
     world: 'AI',
     title: 'AI ChatBuddy',
     tagline: 'Four fine-tuned personalities, fully offline, by text or voice.',
@@ -99,6 +104,7 @@ export const projects = [
   },
   {
     id: 'resume-analyzer',
+    kicker: 'AI · Android', theme: 'duo', short: 'Solo', highlight: 'Gemini-powered resume review',
     world: 'AI',
     title: 'AI Resume Analyzer',
     tagline: 'An Android app that reads your resume like an interviewer would.',

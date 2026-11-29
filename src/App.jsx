@@ -1,15 +1,22 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Hero, About, Projects, ProjectModal, GameDev, Skills, Quests, Contact, Seal } from './components/Sections.jsx'
+import Hero from './components/Hero.jsx'
+import { About, Work, ProjectModal, Reel, Skills, Beyond, Contact } from './components/Sections.jsx'
 import { projects, links } from './data.js'
 import { setSound, sfx } from './components/sound.js'
 
-const NAV = [['work', 'Work'], ['games', 'Game dev'], ['skills', 'Skills'], ['about', 'About'], ['contact', 'Contact']]
+const NAV = [['work', 'Work'], ['reel', 'Games'], ['skills', 'Skills'], ['about', 'About'], ['contact', 'Contact']]
 const ids = new Set(projects.map((p) => p.id))
 
 export default function App() {
   const [open, setOpen] = useState(null)
   const [sound, setS] = useState(false)
   const [menu, setMenu] = useState(false)
+  const [solid, setSolid] = useState(false)
+  useEffect(() => {
+    const on = () => setSolid(window.scrollY > window.innerHeight * 0.6)
+    on(); window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
+  }, [])
 
   // A project's detail view lives at #<project-id>, so it can be linked and the back button closes it.
   useEffect(() => {
@@ -35,8 +42,8 @@ export default function App() {
   return (
     <>
       <a className="skip" href="#work">Skip to projects</a>
-      <header className="nav">
-        <a className="brand" href="#top" aria-label="Samanyu Gupta, back to top"><Seal /><span>Samanyu Gupta</span></a>
+      <header className={"nav" + (solid ? " solid" : "")}>
+        <a className="brand" href="#top" aria-label="Samanyu Gupta, back to top">Samanyu Gupta</a>
         <nav aria-label="Sections" className={menu ? 'open' : ''}>
           <ul>
             {NAV.map(([id, label]) => <li key={id}><a href={'#' + id} onClick={() => setMenu(false)}>{label}</a></li>)}
@@ -54,15 +61,15 @@ export default function App() {
       <main>
         <Hero />
         <About />
-        <Projects onOpen={openProject} />
-        <GameDev />
+        <Work onOpen={openProject} />
+        <Reel />
         <Skills />
-        <Quests />
+        <Beyond />
         <Contact />
       </main>
       <footer className="foot">
         <span>© 2026 Samanyu Gupta</span>
-        <span>Designed and built by hand in React. Every clip is real editor footage.</span>
+        <span>Designed and built by hand. The world is drawn in code, and the wanderer is pixel art.</span>
       </footer>
       {open && <ProjectModal id={open} onClose={close} />}
     </>

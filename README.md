@@ -13,9 +13,13 @@ Netlify and GitHub Pages also work, because `base: './'` keeps every path relati
 
 ## Where things live
 - `src/data.js` holds **all the copy**: projects, reel captions, skills, side quests and links. Edit text here, not in the components.
-- `src/components/Covers.jsx` has the code-drawn project covers. To use a real screenshot instead, add `image: 'media/your-file.webp'`
-  to that project in `data.js` (e.g. the Ciderlabs/Detective Bingo covers from itch.io).
-- `src/components/OrbField.jsx` is the playable title screen (a web remake of the Unity orb prototype).
+- `src/lib/diorama.js` renders the mountain world (dusk in the hero, night in the contact section): layered terrain baked once
+  per size into depth planes, then composited each frame with parallax, fog, light shafts, wisps and the pixel wanderer.
+  Canvas 2D only; it pauses whenever it's off screen.
+- `src/lib/sprite.js` holds the wanderer's pixel frames (12×16) and the campfire.
+- `src/components/Hero.jsx` is the pinned title sequence (the scroll drives the camera push-in and letterbox).
+- `src/components/Stages.jsx` holds each project's visual (phones, the pixel brewery diorama, the noir desk, the DryRunAI UI…).
+  To use a real screenshot instead, add `image: 'media/your-file.webp'` to that project in `data.js`.
 - `public/media/` contains the cleaned-up editor clips, their posters and the Blender render.
 - `public/Samanyu_Gupta_Resume.pdf` is the file behind every resume button. Replace it to update the resume everywhere.
 
