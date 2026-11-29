@@ -23,6 +23,11 @@ Netlify and GitHub Pages also work, because `base: './'` keeps every path relati
 - `public/media/` contains the cleaned-up editor clips, their posters and the Blender render.
 - `public/Samanyu_Gupta_Resume.pdf` is the file behind every resume button. Replace it to update the resume everywhere.
 
+## Analytics
+Vercel Web Analytics (`<Analytics />` in `App.jsx`). Send companies a personal link, e.g.
+`samanyu-gupta.vercel.app/for/lightfury`: it opens the normal site (see `vercel.json`) and shows up as its own
+page in Vercel → Analytics → Pages, so you can tell when someone there opened it.
+
 ## Motion
 - `src/lib/motion.js`: Lenis smooth scroll + GSAP ScrollTrigger, set up inside `gsap.matchMedia()` (desktop / mobile /
   reduced motion) and fully reverted on unmount. Scroll-scrubbed reveals, word-by-word statements (`data-words`), depth

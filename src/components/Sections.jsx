@@ -23,7 +23,7 @@ export function About() {
         <div className="about-grid">
           <figure className="portrait reveal">
             <div className="portrait-img" data-perch="sit" data-px="0.84" data-liquid>
-              <img src="media/bottle.webp" alt="A Blender render of a dark knit-textured bottle labelled Samanyu, with a frosted red cap, on a marble plinth" loading="lazy" width="900" height="900" />
+              <img src="/media/bottle.webp" alt="A Blender render of a dark knit-textured bottle labelled Samanyu, with a frosted red cap, on a marble plinth" loading="lazy" width="900" height="900" />
             </div>
             <figcaption className="mono">Product render: modelled, textured and lit in Blender by Samanyu.</figcaption>
           </figure>

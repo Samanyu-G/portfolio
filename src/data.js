@@ -4,7 +4,7 @@ export const links = {
   linkedin: 'https://www.linkedin.com/in/samanyu-gupta-9b6906237',
   github: 'https://github.com/Samanyu-G',
   itch: 'https://lazytaoist.itch.io',
-  resume: 'Samanyu_Gupta_Resume.pdf',
+  resume: '/Samanyu_Gupta_Resume.pdf',
 }
 
 export const projects = [
@@ -123,25 +123,25 @@ export const projects = [
 
 export const reel = [
   {
-    id: 'forest', src: 'media/forest.mp4', poster: 'media/forest.webp',
+    id: 'forest', src: '/media/forest.mp4', poster: '/media/forest.webp',
     title: 'Third-person camera study',
     note: 'A Cinemachine FreeLook camera orbiting through a forest scene put together from asset packs, with an animated deer and water.',
     tags: ['Cinemachine', 'Scene assembly', 'Lighting'],
   },
   {
-    id: 'sumo', src: 'media/sumo.mp4', poster: 'media/sumo.webp',
+    id: 'sumo', src: '/media/sumo.mp4', poster: '/media/sumo.webp',
     title: 'Arena: waves and power-ups',
     note: 'A SpawnManager sends enemies in waves onto a floating island. Grab a power-up and collisions knock enemies off the edge with extra force.',
     tags: ['Physics', 'Spawning', 'Power-ups'],
   },
   {
-    id: 'city', src: 'media/city.mp4', poster: 'media/city.webp',
+    id: 'city', src: '/media/city.mp4', poster: '/media/city.webp',
     title: 'Runner: jump, dodge, crash',
     note: 'A player controller with a tuned jump force and gravity modifier, animator-driven runs and jumps, obstacles and a game-over state.',
     tags: ['Player controller', 'Animator', 'Game state'],
   },
   {
-    id: 'orbs', src: 'media/orbs.mp4', poster: 'media/orbs.webp',
+    id: 'orbs', src: '/media/orbs.mp4', poster: '/media/orbs.webp',
     title: 'Space orb collector',
     note: 'A particle-trailed core gathers seven coloured orbs and the console counts each one: "Orb collected! Total: 6/7". The title screen is a web remake of this prototype.',
     tags: ['Particles', 'Collection loop'],
