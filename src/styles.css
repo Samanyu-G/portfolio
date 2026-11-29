@@ -64,6 +64,8 @@ p { margin: 0 0 1em; }
 .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .liquid, .liquid img { filter: url(#liquid); }
 .hero h1 .ch { will-change: transform, opacity, filter; }
+.hero h1 .wd { white-space: nowrap; }
+@media (min-width: 900px) { .hero h1 { white-space: nowrap; } }
 
 /* the wanderer */
 .wanderer { position: fixed; top: 0; left: 0; z-index: 35; opacity: 0; transition: opacity .35s; cursor: pointer; will-change: transform; }
@@ -104,7 +106,7 @@ body.lock .wanderer { opacity: 0 !important; }
 .hero-stage::after { content: ''; position: absolute; inset: 0; background: var(--ink); pointer-events: none; opacity: clamp(0, calc((var(--p, 0) - .62) * 2.8), 1); }
 .bars i { position: absolute; left: 0; right: 0; height: calc(var(--p, 0) * 13vh); background: #050405; z-index: 2; pointer-events: none; }
 .bars i:first-child { top: 0; } .bars i:last-child { bottom: 0; }
-.hero-copy { position: absolute; left: var(--pad); right: var(--pad); bottom: 12vh; max-width: 900px; transform: translateY(calc(var(--p, 0) * -16vh)); opacity: calc(1 - var(--p, 0) * 2.1); pointer-events: none; }
+.hero-copy { position: absolute; left: var(--pad); right: var(--pad); bottom: 12vh; max-width: 1240px; transform: translateY(calc(var(--p, 0) * -16vh)); opacity: calc(1 - var(--p, 0) * 2.1); pointer-events: none; }
 .hero-copy a { pointer-events: auto; }
 .eyebrow { color: rgba(237, 231, 221, .72); margin-bottom: 14px; }
 .hero h1 { font-family: var(--serif); font-size: clamp(64px, 11.2vw, 188px); line-height: .88; letter-spacing: -.025em; color: #f4eee4; text-shadow: 0 2px 40px rgba(0, 0, 0, .35); margin-bottom: 22px; }

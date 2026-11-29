@@ -56,11 +56,13 @@ export function initMotion() {
       })
       const h1 = hero.querySelector('h1')
       if (h1 && !rm) {
-        const split = SplitText.create(h1, { type: 'chars', charsClass: 'ch' })
-        gsap.from(split.chars, { yPercent: 70, opacity: 0, filter: 'blur(14px)', duration: 1.6, ease: 'expo.out', stagger: 0.045, delay: 1.05 })
-        gsap.to(split.chars, {
+        // words keep each name intact when the line wraps; chars carry the animation
+        const split = SplitText.create(h1, { type: 'words,chars', wordsClass: 'wd', charsClass: 'ch' })
+        gsap.fromTo(split.chars, { yPercent: 70, opacity: 0, filter: 'blur(14px)' }, { yPercent: 0, opacity: 1, filter: 'blur(0px)', duration: 1.6, ease: 'expo.out', stagger: 0.045, delay: 1.05 })
+        // explicit start values + no immediate render, so the dissolve never inherits the intro's hidden state
+        gsap.fromTo(split.chars, { x: 0, opacity: 1, filter: 'blur(0px)' }, {
           x: (i, _el, arr) => (i - (arr.length - 1) / 2) * (desktop ? 16 : 7), opacity: 0, filter: 'blur(10px)', ease: 'none',
-          stagger: { each: 0.015, from: 'center' },
+          immediateRender: false, stagger: { each: 0.015, from: 'center' },
           scrollTrigger: { trigger: hero, start: 'top top', end: '38% top', scrub: 0.4 },
         })
       }
