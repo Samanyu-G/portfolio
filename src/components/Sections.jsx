@@ -53,7 +53,7 @@ export function About() {
 }
 
 /* ---------------- Work: a chapter per project ---------------- */
-const PERCH = { nativity: ['stand', 0.06, 0.4], ciderlabs: ['stand', 0.05, 0.55], 'detective-bingo': ['lantern', 0.72, 0.72], dryrunai: ['stand', 0.6, 0.92] }
+const PERCH = { nativity: ['stand', 0.06, 0.4], 'how-many-days': ['stand', 0.08, 0.6], ciderlabs: ['stand', 0.05, 0.55], 'detective-bingo': ['lantern', 0.72, 0.72], dryrunai: ['stand', 0.6, 0.92] }
 function Specs({ p }) {
   const pr = PERCH[p.id]
   return (
@@ -98,7 +98,7 @@ export function Work({ onOpen }) {
     <section className="work" id="work" aria-labelledby="work-h" data-env="dark">
       <header className="work-intro wrap" ref={ref}>
         <p className="mono kicker reveal">Selected work</p>
-        <h2 id="work-h"><span className="wl">Six things I've built.</span><span className="wl"><em>Products, games and AI.</em></span></h2>
+        <h2 id="work-h"><span className="wl">Seven things I've built.</span><span className="wl"><em>Products, games and AI.</em></span></h2>
       </header>
       {main.map((p) => <Chapter key={p.id} p={p} onOpen={onOpen} />)}
       <div className="duo wrap" data-perch="sit" data-px="0.2">

@@ -241,9 +241,33 @@ export function AndroidStage() {
   )
 }
 
-const MAP = { nativity: NativityStage, cider: CiderStage, bingo: BingoStage, dryrun: DryRunStage, chat: ChatStage, android: AndroidStage }
+/* ---------------- How many days?: real screenshots in a slow cinematic crossfade ---------------- */
+export function ShotsStage({ project }) {
+  const shots = project.shots || []
+  const [k, setK] = useState(0)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || shots.length < 2) return
+    const t = setInterval(() => setK((v) => (v + 1) % shots.length), 4200)
+    return () => clearInterval(t)
+  }, [shots.length])
+  const play = project.links?.[0]
+  return (
+    <div className="stage st-shots">
+      <div className="shots-frame">
+        {shots.map((src, i) => (
+          <img key={src} src={src} alt={i === k ? project.title + ' in-game screenshot' : ''} loading="lazy" className={i === k ? 'on' : ''} />
+        ))}
+        <div className="shots-grade" aria-hidden="true" />
+        {play && <a className="shots-play" href={play.href} target="_blank" rel="noopener"><span aria-hidden="true">▶</span> {play.label}</a>}
+        <div className="shots-dots" aria-hidden="true">{shots.map((_, i) => <i key={i} className={i === k ? 'on' : ''} />)}</div>
+      </div>
+    </div>
+  )
+}
+
+const MAP = { shots: ShotsStage, nativity: NativityStage, cider: CiderStage, bingo: BingoStage, dryrun: DryRunStage, chat: ChatStage, android: AndroidStage }
 export default function Stage({ project }) {
   if (project.image) return <img className="stage-img" src={project.image} alt={project.title + ' screenshot'} loading="lazy" />
   const S = MAP[project.cover]
-  return S ? <S /> : null
+  return S ? <S project={project} /> : null
 }

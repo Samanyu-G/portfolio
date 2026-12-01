@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many days? · play in browser · Samanyu Gupta</title>
+<meta name="description" content="How many days? A first-person life sim made solo in Unity by Samanyu Gupta. Plays in the browser.">
+<meta property="og:title" content="How many days?">
+<meta property="og:description" content="Alex lives the same day, every day. The house remembers what you change.">
+<meta property="og:image" content="/media/howmanydays/cover.png">
+<link rel="icon" href="TemplateData/favicon.ico">
+<style>
+  :root { --ink:#efe6d8; --dim:#9a9184; --bg:#0d0c0b; --amber:#e8a253; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { height:100%; background:var(--bg); color:var(--ink); font:14px/1.5 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace; overflow:hidden; }
+  header { position:fixed; inset:0 0 auto 0; height:48px; display:flex; align-items:center; justify-content:space-between; padding:0 18px; z-index:3; }
+  header a { color:var(--dim); text-decoration:none; letter-spacing:.06em; }
+  header a:hover { color:var(--ink); }
+  header .t { color:var(--ink); letter-spacing:.14em; text-transform:uppercase; font-size:12px; }
+  #stage { position:fixed; inset:48px 0 40px 0; display:grid; place-items:center; }
+  #frame { position:relative; aspect-ratio:16/9; width:min(100%, calc((100vh - 88px) * 16 / 9)); background:#000; border:1px solid #2a2622; }
+  #unity-canvas { width:100%; height:100%; display:block; background:#000; outline:none; }
+  #loader { position:absolute; inset:0; display:grid; place-items:center; align-content:center; gap:14px; background:radial-gradient(ellipse at 50% 60%, #2a1d12 0%, #0d0c0b 70%); transition:opacity .6s; }
+  #loader h1 { font:400 clamp(28px,5vw,56px)/1 Georgia,"Instrument Serif",serif; font-style:italic; }
+  #bar { width:min(320px,60%); height:2px; background:#2a2622; }
+  #fill { height:100%; width:0; background:var(--amber); transition:width .2s; }
+  #pct { color:var(--dim); font-size:12px; }
+  #warn { position:absolute; left:0; right:0; top:0; z-index:2; }
+  #warn div { padding:8px 12px; font-size:12px; color:#111; }
+  footer { position:fixed; inset:auto 0 0 0; height:40px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:0 18px; color:var(--dim); font-size:12px; }
+  footer button { background:none; border:1px solid #3a352f; color:var(--ink); padding:4px 10px; font:inherit; cursor:pointer; }
+  footer button:hover { border-color:var(--amber); }
+  #mobile { display:none; position:fixed; inset:0; z-index:5; background:var(--bg); place-items:center; text-align:center; padding:32px; }
+  #mobile p { max-width:340px; color:var(--dim); margin-top:12px; }
+  #mobile a { color:var(--amber); }
+  @media (max-width:720px) { footer .keys { display:none; } }
+</style>
+</head>
+<body>
+<header>
+  <a href="/#work-how-many-days">← portfolio</a>
+  <span class="t">How many days?</span>
+  <a href="https://lazytaoist.itch.io" target="_blank" rel="noopener">itch ↗</a>
+</header>
+
+<div id="stage">
+  <div id="frame">
+    <canvas id="unity-canvas" width="1280" height="720" tabindex="-1"></canvas>
+    <div id="loader">
+      <h1>How many days?</h1>
+      <div id="bar"><div id="fill"></div></div>
+      <div id="pct">loading 0%</div>
+    </div>
+    <div id="warn"></div>
+  </div>
+</div>
+
+<footer>
+  <span class="keys">Click to start · WASD walk · Shift run · E interact · Tab controls · Esc pause · saves in this browser</span>
+  <button id="fs" type="button">Fullscreen</button>
+</footer>
+
+<div id="mobile">
+  <div>
+    <h1 style="font:italic 40px Georgia,serif;color:var(--ink)">How many days?</h1>
+    <p>This one needs a keyboard and mouse. Open it on a laptop or desktop.</p>
+    <p><a href="/#work-how-many-days">← back to the portfolio</a></p>
+  </div>
+</div>
+
+<script>
+  var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  if (isMobile) {
+    document.getElementById('mobile').style.display = 'grid';
+  } else {
+    var canvas = document.getElementById('unity-canvas');
+    var fill = document.getElementById('fill'), pct = document.getElementById('pct'), loader = document.getElementById('loader');
+    function banner(msg, type) {
+      var w = document.getElementById('warn'), d = document.createElement('div');
+      d.textContent = msg;
+      d.style.background = type == 'error' ? '#e05a4a' : '#e8c253';
+      w.appendChild(d);
+      if (type != 'error') setTimeout(function(){ w.removeChild(d); }, 5000);
+    }
+    var buildUrl = 'Build';
+    var config = {
+      arguments: [],
+      dataUrl: buildUrl + '/Web.data.unityweb',
+      frameworkUrl: buildUrl + '/Web.framework.js.unityweb',
+      codeUrl: buildUrl + '/Web.wasm.unityweb',
+      streamingAssetsUrl: 'StreamingAssets',
+      companyName: 'Independent',
+      productName: 'How many days',
+      productVersion: '0.1.0',
+      showBanner: banner
+    };
+    var s = document.createElement('script');
+    s.src = buildUrl + '/Web.loader.js';
+    s.onload = function () {
+      createUnityInstance(canvas, config, function (p) {
+        fill.style.width = (100 * p) + '%';
+        pct.textContent = 'loading ' + Math.round(100 * p) + '%';
+      }).then(function (inst) {
+        loader.style.opacity = 0;
+        setTimeout(function(){ loader.remove(); }, 650);
+        canvas.focus();
+        document.getElementById('fs').onclick = function () { inst.SetFullscreen(1); };
+      }).catch(function (m) { banner(String(m), 'error'); });
+    };
+    document.body.appendChild(s);
+  }
+</script>
+</body>
+</html>
