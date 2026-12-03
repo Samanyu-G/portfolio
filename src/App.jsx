@@ -4,6 +4,7 @@ import { About, Work, ProjectModal, Reel, Skills, Beyond, Contact } from './comp
 import { projects, links } from './data.js'
 import { setSound, sfx } from './components/sound.js'
 import Wanderer from './components/Wanderer.jsx'
+import { TrailerHost } from './components/Stages.jsx'
 import { Analytics } from '@vercel/analytics/react'
 import { initMotion } from './lib/motion.js'
 
@@ -76,6 +77,7 @@ export default function App() {
         <span>Designed and built by hand. The world is drawn in code, and the wanderer is pixel art.</span>
       </footer>
       <Wanderer />
+      <TrailerHost />
       <Analytics />
       <svg className="defs" aria-hidden="true" focusable="false">
         <filter id="liquid" x="-10%" y="-10%" width="120%" height="120%">

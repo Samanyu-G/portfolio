@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react'
-import Stage from './Stages.jsx'
+import Stage, { openTrailer } from './Stages.jsx'
 import { links, projects, reel, itchGames, skills, quests } from '../data.js'
 import { useReveal } from '../lib/hooks.js'
 import { registry, getLenis } from '../lib/motion.js'
@@ -53,7 +53,7 @@ export function About() {
 }
 
 /* ---------------- Work: a chapter per project ---------------- */
-const PERCH = { nativity: ['stand', 0.06, 0.4], 'how-many-days': ['stand', 0.08, 0.6], ciderlabs: ['stand', 0.05, 0.55], 'detective-bingo': ['lantern', 0.72, 0.72], dryrunai: ['stand', 0.6, 0.92] }
+const PERCH = { nativity: ['stand', 0.06, 0.4], 'how-many-days': ['stand', 0.08, 0.6], 'sams-room': ['stand', 0.06, 0.55], ciderlabs: ['stand', 0.05, 0.55], 'detective-bingo': ['lantern', 0.72, 0.72], dryrunai: ['stand', 0.6, 0.92] }
 function Specs({ p }) {
   const pr = PERCH[p.id]
   return (
@@ -68,7 +68,8 @@ function Actions({ p, onOpen }) {
   return (
     <div className="actions">
       <button className="btn" onClick={() => onOpen(p.id)}>Project breakdown</button>
-      {p.links[0] && <Ext className="link" href={p.links[0].href}>{p.links[0].label} <span aria-hidden="true">↗</span></Ext>}
+      {p.video ? <button type="button" className="link" onClick={() => openTrailer(p.video, p.title)}>{p.video.label} <span aria-hidden="true">▶</span></button>
+        : p.links[0] && <Ext className="link" href={p.links[0].href}>{p.links[0].label} <span aria-hidden="true">↗</span></Ext>}
     </div>
   )
 }
@@ -98,7 +99,7 @@ export function Work({ onOpen }) {
     <section className="work" id="work" aria-labelledby="work-h" data-env="dark">
       <header className="work-intro wrap" ref={ref}>
         <p className="mono kicker reveal">Selected work</p>
-        <h2 id="work-h"><span className="wl">Seven things I've built.</span><span className="wl"><em>Products, games and AI.</em></span></h2>
+        <h2 id="work-h"><span className="wl">Eight things I've built.</span><span className="wl"><em>Products, games and AI.</em></span></h2>
       </header>
       {main.map((p) => <Chapter key={p.id} p={p} onOpen={onOpen} />)}
       <div className="duo wrap" data-perch="sit" data-px="0.2">
@@ -162,7 +163,9 @@ export function ProjectModal({ id, onClose }) {
           </div>
           <p className="m-stack mono">{p.stack.join(' · ')}</p>
           <div className="m-actions">
-            {p.links.map((l) => <Ext key={l.href} className="btn light" href={l.href}>{l.label} ↗</Ext>)}
+            {p.links.map((l) => p.video && l.href === p.video.full
+              ? <button key={l.href} type="button" className="btn light" onClick={() => openTrailer(p.video, p.title)}>{l.label} ▶</button>
+              : <Ext key={l.href} className="btn light" href={l.href}>{l.label} ↗</Ext>)}
             {!p.links.length && <span className="muted">No public build or repo for this one.</span>}
             <a className="link next" href={'#' + next.id}>Next: {next.title} →</a>
           </div>

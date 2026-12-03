@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { getLenis } from '../lib/motion.js'
 import { wandererFrames, drawSprite } from '../lib/sprite.js'
 
 /* ---------------- Nativity: two phones under a spotlight ---------------- */
@@ -265,7 +267,57 @@ export function ShotsStage({ project }) {
   )
 }
 
-const MAP = { shots: ShotsStage, nativity: NativityStage, cider: CiderStage, bingo: BingoStage, dryrun: DryRunStage, chat: ChatStage, android: AndroidStage }
+
+/* ---------------- Sam's Room: silent in-engine loop, full trailer with sound in an overlay ---------------- */
+export const openTrailer = (v, title) => window.dispatchEvent(new CustomEvent('open-trailer', { detail: { ...v, title } }))
+export function VideoStage({ project }) {
+  const v = project.video
+  const ref = useRef(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) el.play().catch(() => {}); else el.pause() }, { threshold: 0.25 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  return (
+    <div className="stage st-shots st-video">
+      <div className="shots-frame">
+        <video ref={ref} src={v.loop} poster={v.poster} muted loop playsInline preload="metadata" aria-label={project.title + ' gameplay, silent loop'} />
+        <div className="shots-grade" aria-hidden="true" />
+        <button type="button" className="shots-play" onClick={() => openTrailer(v, project.title)}><span aria-hidden="true">▶</span> {v.label} <small>with sound</small></button>
+      </div>
+    </div>
+  )
+}
+export function TrailerHost() {
+  const [t, setT] = useState(null)
+  useEffect(() => {
+    const on = (e) => setT(e.detail)
+    window.addEventListener('open-trailer', on)
+    return () => window.removeEventListener('open-trailer', on)
+  }, [])
+  useEffect(() => {
+    if (!t) return
+    getLenis()?.stop()
+    const key = (e) => { if (e.key === 'Escape') { e.stopImmediatePropagation(); setT(null) } }
+    window.addEventListener('keydown', key, true)
+    return () => { window.removeEventListener('keydown', key, true); getLenis()?.start() }
+  }, [t])
+  if (!t) return null
+  return createPortal(
+    <div className="trailer" role="dialog" aria-modal="true" aria-label={t.title + ' trailer'} onClick={(e) => { if (e.target === e.currentTarget) setT(null) }}>
+      <div className="trailer-box">
+        <video src={t.full} poster={t.poster} controls autoPlay playsInline />
+        <button type="button" className="trailer-x" onClick={() => setT(null)} aria-label="Close trailer">✕</button>
+      </div>
+    </div>,
+    document.body,
+  )
+}
+
+const MAP = { video: VideoStage, shots: ShotsStage, nativity: NativityStage, cider: CiderStage, bingo: BingoStage, dryrun: DryRunStage, chat: ChatStage, android: AndroidStage }
 export default function Stage({ project }) {
   if (project.image) return <img className="stage-img" src={project.image} alt={project.title + ' screenshot'} loading="lazy" />
   const S = MAP[project.cover]
